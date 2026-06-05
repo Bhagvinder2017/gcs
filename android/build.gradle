@@ -47,8 +47,8 @@ android {
      * Changing them manually might break the compilation!
      *******************************************************/
 
-    // namespace = androidPackageName
-    namespace = "org.mavlink.qgroundcontrol"
+    // Java/R class package (must match org.mavlink.qgroundcontrol.* sources)
+    namespace "org.mavlink.qgroundcontrol"
     compileSdkVersion androidCompileSdkVersion
     buildToolsVersion androidBuildToolsVersion
     ndkVersion = androidNdkVersion
@@ -93,6 +93,7 @@ android {
     }
 
     defaultConfig {
+        applicationId "com.hellogeo.gcs"
         resConfig "en"
         minSdkVersion qtMinSdkVersion
         targetSdkVersion qtTargetSdkVersion
