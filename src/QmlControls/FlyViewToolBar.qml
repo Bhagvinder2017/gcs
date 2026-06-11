@@ -46,8 +46,17 @@ Rectangle {
     }
 
     Rectangle {
-        anchors.fill: viewButtonRow
-        color: "white"
+        id:                 gradientBackground
+        anchors.top:        viewButtonRow.top
+        anchors.bottom:     viewButtonRow.bottom
+        anchors.left:       parent.left
+        width:              viewButtonRow.width
+
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0; color: _mainStatusBGColor }
+            GradientStop { position: 1; color: qgcPal.window }
+        }
     }
 
     RowLayout {

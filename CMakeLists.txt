@@ -55,7 +55,7 @@ if(QGC_USE_CACHE)
     qgc_config_caching()
 endif()
 
-project(${QGC_APP_NAME}
+project(${QGC_TARGET_NAME}
     VERSION ${QGC_APP_VERSION}
     DESCRIPTION ${QGC_APP_DESCRIPTION}
     HOMEPAGE_URL "https://${QGC_ORG_DOMAIN}"

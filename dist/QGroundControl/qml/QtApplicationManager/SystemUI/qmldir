@@ -1,0 +1,7 @@
+module QtApplicationManager.SystemUI
+typeinfo plugins.qmltypes
+import QtApplicationManager auto
+import QtQuick
+depends QtQuick
+prefer :/qt-project.org/imports/QtApplicationManager/SystemUI/
+

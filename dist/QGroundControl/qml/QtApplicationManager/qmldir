@@ -1,0 +1,5 @@
+module QtApplicationManager
+typeinfo plugins.qmltypes
+depends QtQuick
+prefer :/qt-project.org/imports/QtApplicationManager/
+

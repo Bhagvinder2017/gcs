@@ -2,20 +2,21 @@ include(CMakeDependentOption)
 # The following options can be overriden by custom builds using the CustomOverrides.cmake file
 
 # App
-set(QGC_APP_NAME "QGroundControl" CACHE STRING "App Name")
-set(QGC_APP_COPYRIGHT "Copyright (c) 2025 QGroundControl. All rights reserved." CACHE STRING "Copyright")
+set(QGC_TARGET_NAME "HelloFlight" CACHE STRING "CMake target / binary name (no spaces)")
+set(QGC_APP_NAME "Hello Flight" CACHE STRING "App Name")
+set(QGC_APP_COPYRIGHT "Copyright (c) 2025 Hello Flight. All rights reserved." CACHE STRING "Copyright")
 set(QGC_APP_DESCRIPTION "Open Source Ground Control App" CACHE STRING "Description")
-set(QGC_ORG_NAME "QGroundControl" CACHE STRING "Org Name")
+set(QGC_ORG_NAME "Hello Flight" CACHE STRING "Org Name")
 set(QGC_ORG_DOMAIN "qgroundcontrol.com" CACHE STRING "Domain")
 set(QGC_PACKAGE_NAME "com.hellogeo.gcs" CACHE STRING "Package Name")
-# HelloGCS release version (major.minor.patch). Used for Android versionName/versionCode and project VERSION.
+# Hello Flight release version (major.minor.patch). Used for Android versionName/versionCode and project VERSION.
 # Android versionCode format (arm64): 66 + major + minor + patch(2 digits) + 000  e.g. 1.0.0 -> 661000000
 set(QGC_APP_VERSION_OVERRIDE "1.0.0" CACHE STRING "App version override (major.minor.patch, overrides git tags)")
 set(QGC_SETTINGS_VERSION "9" CACHE STRING "Settings Version") # If you need to make an incompatible changes to stored settings, bump this version number up by 1. This will caused store settings to be cleared on next boot.
 
 # Build
 option(BUILD_SHARED_LIBS "Build using shared libraries" OFF)
-option(QGC_STABLE_BUILD "Stable Build" OFF)
+option(QGC_STABLE_BUILD "Stable Build" ON)
 option(QGC_USE_CACHE "Use Build Caching" ON)
 cmake_dependent_option(QGC_BUILD_TESTING "Enable testing" ON "CMAKE_BUILD_TYPE STREQUAL Debug" OFF)
 cmake_dependent_option(QGC_DEBUG_QML "Build QGroundControl with QML debugging/profiling support." ON "CMAKE_BUILD_TYPE STREQUAL Debug" OFF)

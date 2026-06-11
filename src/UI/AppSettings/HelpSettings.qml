@@ -34,7 +34,7 @@ Rectangle {
             id:         grid
             columns:    2
 
-            QGCLabel { text: qsTr("HelloGCS User Guide") }
+            QGCLabel { text: qsTr("Hello Flight User Guide") }
             QGCLabel {
                 linkColor:          qgcPal.text
                 text:               "<a href=\"https://docs.hellogeo.world\">https://docs.hellogeo.world</a>"
