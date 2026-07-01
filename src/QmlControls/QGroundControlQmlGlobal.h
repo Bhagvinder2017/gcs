@@ -15,6 +15,8 @@
 #include <QtPositioning/QGeoCoordinate>
 
 #include "QmlUnitsConversion.h"
+#include "HelloGeoSuiteManager.h"
+#include "HelloGeoFlightManager.h"
 
 Q_DECLARE_LOGGING_CATEGORY(GuidedActionsControllerLog)
 
@@ -79,6 +81,8 @@ public:
     Q_PROPERTY(SettingsManager*     settingsManager         READ    settingsManager         CONSTANT)
     Q_PROPERTY(ADSBVehicleManager*  adsbVehicleManager      READ    adsbVehicleManager      CONSTANT)
     Q_PROPERTY(QGCCorePlugin*       corePlugin              READ    corePlugin              CONSTANT)
+    Q_PROPERTY(HelloGeoSuiteManager* helloGeoSuite          READ    helloGeoSuite           CONSTANT)
+    Q_PROPERTY(HelloGeoFlightManager* helloGeoFlight         READ    helloGeoFlight          CONSTANT)
     Q_PROPERTY(MissionCommandTree*  missionCommandTree      READ    missionCommandTree      CONSTANT)
 #ifndef QGC_NO_SERIAL_LINK
     Q_PROPERTY(FactGroup*           gpsRtk                  READ    gpsRtkFactGroup         CONSTANT)
@@ -168,6 +172,8 @@ public:
     MissionCommandTree*     missionCommandTree  ()  { return _missionCommandTree; }
     VideoManager*           videoManager        ()  { return _videoManager; }
     QGCCorePlugin*          corePlugin          ()  { return _corePlugin; }
+    HelloGeoSuiteManager*   helloGeoSuite       ()  { return HelloGeoSuiteManager::instance(); }
+    HelloGeoFlightManager*  helloGeoFlight      ()  { return HelloGeoFlightManager::instance(); }
     SettingsManager*        settingsManager     ()  { return _settingsManager; }
 #ifndef QGC_NO_SERIAL_LINK
     FactGroup*              gpsRtkFactGroup     ()  { return _gpsRtkFactGroup; }

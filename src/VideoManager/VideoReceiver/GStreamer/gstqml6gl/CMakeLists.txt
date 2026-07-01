@@ -13,6 +13,58 @@ if(MACOS)
     target_include_directories(gstqml6gl PUBLIC "${GSTREAMER_FRAMEWORK_PATH}/Headers")
 else()
     target_link_libraries(gstqml6gl PUBLIC GStreamer::GStreamer)
+
+    if(ANDROID)
+        find_library(GRAPHENE_LIBRARY
+            NAMES graphene-1.0
+            PATHS "${GStreamer_ROOT_DIR}/lib" "${GStreamer_LIB_PATH}"
+            NO_DEFAULT_PATH
+        )
+        if(NOT GRAPHENE_LIBRARY)
+            find_library(GRAPHENE_LIBRARY NAMES graphene-1.0)
+        endif()
+        if(GRAPHENE_LIBRARY)
+            target_link_libraries(gstqml6gl PUBLIC ${GRAPHENE_LIBRARY})
+        else()
+            message(WARNING "graphene-1.0 library not found - GStreamer GL android link may fail")
+        endif()
+
+        find_library(JPEG_LIBRARY
+            NAMES jpeg
+            PATHS "${GStreamer_ROOT_DIR}/lib" "${GStreamer_LIB_PATH}"
+            NO_DEFAULT_PATH
+        )
+        if(NOT JPEG_LIBRARY)
+            find_library(JPEG_LIBRARY NAMES jpeg)
+        endif()
+        if(JPEG_LIBRARY)
+            target_link_libraries(gstqml6gl PUBLIC ${JPEG_LIBRARY})
+        endif()
+
+        find_library(PNG_LIBRARY
+            NAMES png16
+            PATHS "${GStreamer_ROOT_DIR}/lib" "${GStreamer_LIB_PATH}"
+            NO_DEFAULT_PATH
+        )
+        if(NOT PNG_LIBRARY)
+            find_library(PNG_LIBRARY NAMES png16)
+        endif()
+        if(PNG_LIBRARY)
+            target_link_libraries(gstqml6gl PUBLIC ${PNG_LIBRARY})
+        endif()
+
+        find_library(GSTCONTROLLER_LIBRARY
+            NAMES gstcontroller-1.0
+            PATHS "${GStreamer_ROOT_DIR}/lib" "${GStreamer_LIB_PATH}"
+            NO_DEFAULT_PATH
+        )
+        if(NOT GSTCONTROLLER_LIBRARY)
+            find_library(GSTCONTROLLER_LIBRARY NAMES gstcontroller-1.0)
+        endif()
+        if(GSTCONTROLLER_LIBRARY)
+            target_link_libraries(gstqml6gl PUBLIC ${GSTCONTROLLER_LIBRARY})
+        endif()
+    endif()
 endif()
 
 # if(GST_PLUGIN_qml6_FOUND)

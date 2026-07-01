@@ -1,20 +1,8 @@
-/****************************************************************************
- *
- * (c) 2009-2020 QGROUNDCONTROL PROJECT <http://www.qgroundcontrol.org>
- *
- * QGroundControl is licensed according to the terms in the file
- * COPYING.md in the root of the source code directory.
- *
- ****************************************************************************/
-
 import QtQuick
-
 import QGroundControl
 import QGroundControl.ScreenTools
 import QGroundControl.Toolbar
 
-//-------------------------------------------------------------------------
-//-- Toolbar Indicators
 Row {
     id:                 indicatorRow
     anchors.top:        parent.top
@@ -29,32 +17,37 @@ Row {
         id:     appRepeater
         model:  QGroundControl.corePlugin.toolBarIndicators
         Loader {
-            anchors.top:        parent.top
-            anchors.bottom:     parent.bottom
-            source:             modelData
-            visible:            item.showIndicator
+            anchors.top:    parent.top
+            anchors.bottom: parent.bottom
+            source:         modelData
+            visible:        item ? item.showIndicator : false
+            onLoaded: {
+                // Inject mainWindow reference — needed for showIndicatorDrawer()
+                if (item && typeof item.mainWindow !== "undefined") {
+                    item.mainWindow = mainWindow
+                }
+            }
         }
     }
 
     Repeater {
         id:     toolIndicatorsRepeater
         model:  _activeVehicle ? _activeVehicle.toolIndicators : []
-
         Loader {
-            anchors.top:        parent.top
-            anchors.bottom:     parent.bottom
-            source:             modelData
-            visible:            item.showIndicator
+            anchors.top:    parent.top
+            anchors.bottom: parent.bottom
+            source:         modelData
+            visible:        item ? item.showIndicator : false
         }
     }
 
     Repeater {
         model: _activeVehicle ? _activeVehicle.modeIndicators : []
         Loader {
-            anchors.top:        parent.top
-            anchors.bottom:     parent.bottom
-            source:             modelData
-            visible:            item.showIndicator
+            anchors.top:    parent.top
+            anchors.bottom: parent.bottom
+            source:         modelData
+            visible:        item ? item.showIndicator : false
         }
     }
 }

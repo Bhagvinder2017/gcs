@@ -102,6 +102,8 @@ void QGroundControlQmlGlobal::registerQmlTypes()
     qmlRegisterType<TerrainProfile>                     ("QGroundControl.Controls",              1, 0, "TerrainProfile");
     qmlRegisterType<ToolStripAction>                    ("QGroundControl.Controls",              1, 0, "ToolStripAction");
     qmlRegisterType<ToolStripActionList>                ("QGroundControl.Controls",              1, 0, "ToolStripActionList");
+    qmlRegisterUncreatableType<HelloGeoSuiteManager>    ("QGroundControl",                       1, 0, "HelloGeoSuiteManager", "Reference only");
+    qmlRegisterUncreatableType<HelloGeoFlightManager>   ("QGroundControl",                       1, 0, "HelloGeoFlightManager",  "Reference only");
 
     qmlRegisterSingletonType<QGroundControlQmlGlobal>   ("QGroundControl",                       1, 0, "QGroundControl",         qgroundcontrolQmlGlobalSingletonFactory);
     qmlRegisterSingletonType<ScreenToolsController>     ("QGroundControl.ScreenToolsController", 1, 0, "ScreenToolsController",  screenToolsControllerSingletonFactory);

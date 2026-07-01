@@ -9,13 +9,17 @@
 
 #include <QtQuick/QQuickWindow>
 #include <QtWidgets/QApplication>
+#include "Platform.h"
+
+#ifdef Q_OS_WIN
+    #include <windows.h>
+#endif
 
 #include "QGCApplication.h"
 #include "QGCLogging.h"
 #include "CmdLineOptParser.h"
 #include "SettingsManager.h"
 #include "MavlinkSettings.h"
-#include "Platform.h"
 
 #if !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS)
     #include <QtWidgets/QMessageBox>

@@ -12,6 +12,8 @@ qt_add_qml_module(ToolbarModule
         ArmedIndicator.qml
         GCSControlIndicator.qml
         GimbalIndicator.qml
+        HelloGeoSuiteIndicator.qml
+        HelloGeoFlightIndicator.qml
         JoystickIndicator.qml
         LinkIndicator.qml
         ModeIndicator.qml
